@@ -77,7 +77,7 @@ namespace SnsQuickGuard
 
     public class Plugin : IPlugin
     {
-        public const string PluginVersion = "1.1.1";
+        public const string PluginVersion = "1.1.2";
         public string Name => "SnsQuickGuard";
         public string Author => "LoneWolfYamamoto";
 
@@ -170,8 +170,13 @@ namespace SnsQuickGuard
             try { Log.Warn($"[SnsQuickGuard] error in {where}: {e.GetType().Name}: {e.Message}{(_errors == 5 ? " (further errors are not logged)" : "")}"); } catch { }
         }
 
+        public void OnImGuiFreeRender() => EmbeddedModMenu.EmbeddedMenu.Draw();
+
+        public void OnUnload() => EmbeddedModMenu.EmbeddedMenu.Detach();
+
         public void OnLoad()
         {
+            EmbeddedModMenu.EmbeddedMenu.Attach(this);
             try
             {
                 _config = ConfigManager.GetConfig<Config>(this);
@@ -429,6 +434,7 @@ namespace SnsQuickGuard
 
         public void OnUpdate(float deltaTime)
         {
+            EmbeddedModMenu.EmbeddedMenu.Update();
             try { Update(); }
             catch (Exception e) { Error("OnUpdate", e); }
         }

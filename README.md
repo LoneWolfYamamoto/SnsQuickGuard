@@ -1,4 +1,4 @@
-# SnS Quick Guard (SnsQuickGuard) 1.1.1
+# SnS Quick Guard (SnsQuickGuard) 1.1.2
 
 With Sword & Shield, pressing guard in the middle of an attack, a roll, a landing and similar actions starts a guard at once, and letting go skips the shield-lowering motion so you can move right away. With `ReleaseWaitGuardStart` set to `false`, the guard start motion is also cut the moment you let go.
 
@@ -28,6 +28,7 @@ Guard as usual with Sword & Shield. There is no on/off key; to turn the mod off,
 - Default inputs: controller `R2` (`GuardButtons`) and the mouse forward button `XButton2` (`GuardMouseButtons`). The keyboard setting `GuardKeys` defaults to `[]`.
 - `XButton2` is the author's own binding. The mod cannot read your in-game key binding and treats only the inputs listed in these three settings as guard. Set them to the inputs you use for guard in the game first, and set the ones you do not use to `[]`. If you list a button that is not your guard, pressing it during an attack or another cancellable action also starts a guard.
 - Write controller buttons with PlayStation names such as `R2` or `L1`, keyboard keys with key names such as `LeftShift`, and mouse buttons as `Left`, `Right`, `Middle`, `XButton1` (back) or `XButton2` (forward).
+- `F5` opens the settings menu: switch the mod and the quicker release (`ReleaseWaitGuardStart` set to `false`) on or off during play, with immediate effect.
 
 ## Settings
 
@@ -55,10 +56,18 @@ Action numbers are written as `"set:id"` (for example `"3:75"`) or as a range `"
 | `BurstShotGuardDelay` | `0.3` | Seconds (real time, not game frames) from the start of the burst shot before `CancelAfterBurstShot` lets guard cancel it. Negative values count as 0. Used only when `CancelAfterBurstShot` is `true`. |
 | `LogActions` | `false` | `true` writes every Sword & Shield action (number and name) and every guard and release the mod does to `SharpPluginLoader.log`. Useful for finding action numbers. |
 
+## Settings menu (F5)
+
+- Press `F5` in the game to open the settings menu. It is built into this mod, so there is nothing else to download.
+- The menu lists all SharpPluginLoader mods you have installed. Most mods by LoneWolfYamamoto can be switched on and off and set up there while you play.
+- With several of these mods installed, there is still only one menu.
+- The menu starts in English and can be switched to Japanese. The language also applies to the settings screens of the mods. Its key (`MenuKey`), its language and the values you change are kept in `nativePC\plugins\CSharp\ModMenuSettings\ModMenuSettings.json`. Mods with a settings screen of their own keep their settings in their own json file.
+- A value you changed in the menu is used again at the next start, even if you edit the mod's config file. To change it, use the menu again, or delete `ModMenuSettings.json` while the game is closed.
+
 ## Multiplayer
 
 - The mod works in multiplayer. It allows cancels the unmodded game does not, so it gives you an advantage.
-- It does not change other players' hunters and sends nothing over the network itself. There is no setting that limits it to solo play.
+- It does not change other players' hunters and sends nothing over the network itself.
 
 ## Known issues
 
@@ -73,7 +82,7 @@ Action numbers are written as `"set:id"` (for example `"3:75"`) or as a range `"
 
 ## Uninstallation
 
-Close the game and delete the folder `nativePC\plugins\CSharp\SnsQuickGuard`.
+Close the game and delete the folder `nativePC\plugins\CSharp\SnsQuickGuard`. When you have removed all mods by LoneWolfYamamoto, you can delete the folder `ModMenuSettings` too.
 
 ## Disclaimer
 
@@ -119,6 +128,7 @@ Source: https://github.com/LoneWolfYamamoto/SnsQuickGuard
 - 初期キーはパッドの `R2`（`GuardButtons`）とマウスの進むボタン `XButton2`（`GuardMouseButtons`）です。キーボードの `GuardKeys` は初期値 `[]` です。
 - `XButton2` は作者の割り当てです。MOD はゲームのキー割り当てを読めず、ここに書いた入力だけをガードとして扱うので、最初にこの 3 つをゲームのガードの入力に合わせ、使わないものは `[]` にしてください。ガード以外のボタンを書くと、攻撃中などにそのボタンでもガードが出ます。
 - パッドは `R2`・`L1` などの PlayStation の表記、キーボードは `LeftShift` などのキー名、マウスは `Left`・`Right`・`Middle`・`XButton1`・`XButton2` で書きます。
+- `F5` の設定メニュー：ゲームの途中で、この MOD のオン/オフと機敏化（`ReleaseWaitGuardStart` を `false`）を切り替えられ、すぐ効きます。
 
 ### 主な設定
 
@@ -133,7 +143,7 @@ Source: https://github.com/LoneWolfYamamoto/SnsQuickGuard
 ### マルチプレイ
 
 - マルチプレイでも動きます。MOD なしではできないキャンセルができるので、有利になります。
-- ほかのプレイヤーのハンターは変えず、MOD が自分で通信して何かを送ることもありません。ソロのときだけ動かす設定はありません。
+- ほかのプレイヤーのハンターは変えず、MOD が自分で通信して何かを送ることもありません。
 
 ### 注意点
 
@@ -162,9 +172,18 @@ Source: https://github.com/LoneWolfYamamoto/SnsQuickGuard
 - zip をゲームフォルダ（`MonsterHunterWorld.exe` のある場所）に展開し、`nativePC\plugins\CSharp\SnsQuickGuard\SnsQuickGuard.dll` の位置に置かれるようにします。
 - 設定ファイル `nativePC\plugins\CSharp\SnsQuickGuard\SnsQuickGuard.json` は初回起動時に作られます。編集はゲームを閉じてから行ってください。
 
+### 設定メニュー（F5）
+
+- ゲーム中に `F5` を押すと、設定メニューが開きます。この MOD に入っているので、ほかに導入するものはありません。
+- メニューには、導入している SharpPluginLoader の MOD がすべて並びます。LoneWolfYamamoto の MOD は、ほとんどがゲーム中にオン/オフと設定を変えられます。
+- この作者の MOD を複数入れていても、メニューは 1 つだけです。
+- 初めは英語で、画面の上で日本語に切り替えられます。各 MOD の設定画面も同じ言語になります。メニューのキー（`MenuKey`）、言語、変えた値は `nativePC\plugins\CSharp\ModMenuSettings\ModMenuSettings.json` に残ります。自分の設定画面を持つ MOD の設定は、その MOD の json に残ります。
+- メニューで変えた値は、MOD の設定ファイルを書き換えても、次の起動でまた使われます。変えるときはメニューで変え直すか、ゲームを閉じて `ModMenuSettings.json` を削除してください。
+
 ### 削除
 
 - ゲームを閉じて `nativePC\plugins\CSharp\SnsQuickGuard` フォルダを削除します。
+- この作者の MOD をすべて削除したら、`ModMenuSettings` フォルダも削除できます。
 
 ### 注意
 
